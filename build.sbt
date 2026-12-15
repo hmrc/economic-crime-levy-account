@@ -25,7 +25,13 @@ lazy val app = (project in file("."))
     ),
     PlayKeys.playDefaultPort := 14009,
     libraryDependencies ++= AppDependencies(),
-    excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
+    //excludeDependencies += ExclusionRule("org.lz4", "lz4-java"),
+    excludeDependencies ++= Seq(
+      ExclusionRule("org.lz4", "lz4-java"),
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.netty", "netty-codec-base"),
+      ExclusionRule("io.netty", "netty-handler")
+    ),
     retrieveManaged := true,
     (update / evictionWarningOptions).withRank(KeyRanks.Invisible) :=
       EvictionWarningOptions.default.withWarnScalaVersionEviction(false)
