@@ -29,7 +29,8 @@ lazy val app = (project in file("."))
       ExclusionRule("org.lz4", "lz4-java"),
       ExclusionRule("com.rabbitmq", "amqp-client"),
       ExclusionRule("io.netty", "netty-codec-base"),
-      ExclusionRule("io.netty", "netty-handler")
+      ExclusionRule("io.netty", "netty-handler"),
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl")
     ),
     retrieveManaged := true,
     (update / evictionWarningOptions).withRank(KeyRanks.Invisible) :=
